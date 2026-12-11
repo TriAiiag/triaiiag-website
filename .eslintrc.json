@@ -1,0 +1,40 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2022": true
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  },
+  "plugins": [
+    "@typescript-eslint"
+  ],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "rules": {
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.object.name='Math'][callee.property.name='random']",
+        "message": "Do not use Math.random() as core logic or to mock functionality."
+      },
+      {
+        "selector": "CallExpression[callee.name='setTimeout']",
+        "message": "Do not use setTimeout to simulate asynchronous work."
+      },
+      {
+        "selector": "ReturnStatement[argument.value=true]",
+        "message": "Avoid hardcoded `return true;` for logic branching if it simulates success."
+      }
+    ]
+  }
+}
